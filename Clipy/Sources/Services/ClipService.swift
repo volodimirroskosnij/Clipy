@@ -126,6 +126,14 @@ final class ClipService {
         pasteboardHistoryRepository.deleteHistory(id: id)
     }
 
+    func togglePinned(id: PasteboardHistory.ID) {
+        pasteboardHistoryRepository.togglePinned(id: id)
+    }
+
+    func unpinAllHistory() {
+        pasteboardHistoryRepository.unpinAll()
+    }
+
     deinit {
         pasteboardMonitoringTask?.cancel()
         historyTrimmingTask?.cancel()

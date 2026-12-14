@@ -1,12 +1,24 @@
+import AppKit
+import Dependencies
 import Settings
 import Sharing
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct GeneralSettingsView: View {
+    @Dependency(\.backupService)
+    private var backupService
+
     @Shared(.isLaunchAtLogin)
     private var isLaunchAtLogin
     @Shared(.pastesAutomatically)
     private var pastesAutomatically
+    @Shared(.alwaysPasteAsPlainText)
+    private var alwaysPasteAsPlainText
+    @Shared(.trimsWhitespaceOnPaste)
+    private var trimsWhitespaceOnPaste
+    @Shared(.stripsTrackingParametersFromURLs)
+    private var stripsTrackingParametersFromURLs
     @Shared(.maximumHistoryCount)
     private var maximumHistoryCount
     @Shared(.reordersClipsAfterPasting)
@@ -30,6 +42,18 @@ struct GeneralSettingsView: View {
                 Toggle(
                     .Settings.pasteAutomaticallyAfterSelection,
                     isOn: Binding($pastesAutomatically)
+                )
+                Toggle(
+                    .Settings.alwaysPasteAsPlainText,
+                    isOn: Binding($alwaysPasteAsPlainText)
+                )
+                Toggle(
+                    .Settings.trimWhitespaceOnPlainTextPaste,
+                    isOn: Binding($trimsWhitespaceOnPaste)
+                )
+                Toggle(
+                    .Settings.stripURLTrackingParametersOnPaste,
+                    isOn: Binding($stripsTrackingParametersFromURLs)
                 )
             }
 
@@ -79,7 +103,7 @@ struct GeneralSettingsView: View {
                     .settingDescription()
             }
 
-            SettingsSection(title: .Settings.menuBarIcon) {
+            SettingsSection(title: .Settings.menuBarIcon, bottomDivider: true) {
                 Picker(
                     .Settings.menuBarIcon,
                     selection: Binding($statusItemDisplayMode)
@@ -96,6 +120,86 @@ struct GeneralSettingsView: View {
                 .labelsHidden()
                 .fixedSize(horizontal: true, vertical: false)
             }
+
+            SettingsSection(title: .Settings.backup) {
+                HStack(spacing: 10) {
+                    Button {
+                        exportBackup()
+                    } label: {
+                        Text(.Settings.exportBackup)
+                    }
+                    Button {
+                        importBackup()
+                    } label: {
+                        Text(.Settings.importBackup)
+                    }
+                }
+                Text(.Settings.backupDescription)
+                    .settingDescription()
+            }
         }
+    }
+
+    @MainActor
+    private func exportBackup() {
+        let panel = NSSavePanel()
+        panel.allowedContentTypes = [.json]
+        panel.canCreateDirectories = true
+        panel.nameFieldStringValue = defaultBackupFileName()
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        do {
+            let data = try backupService.exportBackupData()
+            try data.write(to: url, options: .atomic)
+        } catch {
+            NSApp.presentError(error)
+        }
+    }
+
+    @MainActor
+    private func importBackup() {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = [.json]
+        panel.allowsMultipleSelection = false
+        panel.canChooseDirectories = false
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+
+        do {
+            let data = try Data(contentsOf: url)
+            _ = try backupService.decodeBackup(from: data)
+
+            let modeAlert = NSAlert()
+            modeAlert.messageText = String(localized: .Settings.importBackupQuestion)
+            modeAlert.informativeText = String(localized: .Settings.importBackupQuestionDescription)
+            modeAlert.addButton(withTitle: String(localized: .Settings.replaceSnippets))
+            modeAlert.addButton(withTitle: String(localized: .Settings.mergeSnippets))
+            modeAlert.addButton(withTitle: String(localized: .cancel))
+
+            let response = modeAlert.runModal()
+            let snippetMode: BackupSnippetRestoreMode
+            switch response {
+            case .alertFirstButtonReturn:
+                snippetMode = .replaceAll
+            case .alertSecondButtonReturn:
+                snippetMode = .mergeAppend
+            default:
+                return
+            }
+
+            try backupService.restoreBackup(from: data, snippetMode: snippetMode)
+
+            let successAlert = NSAlert()
+            successAlert.messageText = String(localized: .Settings.backupRestored)
+            successAlert.informativeText = String(localized: .Settings.backupRestoredDescription)
+            successAlert.runModal()
+        } catch {
+            NSApp.presentError(error)
+        }
+    }
+
+    private func defaultBackupFileName() -> String {
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withFullDate]
+        let dateString = formatter.string(from: .now)
+        return "Clipy-Backup-\(dateString).json"
     }
 }

@@ -15,6 +15,10 @@ struct BetaSettingsView: View {
     private var pastesAndDeletesHistoryWithModifier
     @Shared(.pasteAndDeleteHistoryModifier)
     private var pasteAndDeleteHistoryModifier
+    @Shared(.pinsHistoryWithModifier)
+    private var pinsHistoryWithModifier
+    @Shared(.historyPinModifier)
+    private var historyPinModifier
     @Shared(.observesScreenshots)
     private var observesScreenshots
 
@@ -56,6 +60,16 @@ struct BetaSettingsView: View {
                         selection: Binding($pasteAndDeleteHistoryModifier)
                     )
                     .disabled(!pastesAndDeletesHistoryWithModifier)
+
+                    Toggle(
+                        .Settings.pinOrUnpinFromHistory,
+                        isOn: Binding($pinsHistoryWithModifier)
+                    )
+                    modifierKeyPicker(
+                        .Settings.pinOrUnpinFromHistory,
+                        selection: Binding($historyPinModifier)
+                    )
+                    .disabled(!pinsHistoryWithModifier)
 
                     Text(.Settings.holdTheSelectedKeyWhileChoosingAHistoryItemToPerformTheAction)
                         .settingDescription()

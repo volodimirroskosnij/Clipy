@@ -11,6 +11,7 @@
 
 import Combine
 import Dependencies
+import Foundation
 import SQLiteData
 
 protocol SnippetRepositoryProtocol {
@@ -22,6 +23,7 @@ protocol SnippetRepositoryProtocol {
 
     func insertFolder() -> SnippetFolder?
     func insertFolders(_ folders: [(title: String, snippets: [(title: String, content: String)])]) -> [SnippetFolderDetail]?
+    func restoreFolders(_ folders: [SnippetFolderDetail], replaceExisting: Bool) -> [SnippetFolderDetail]?
     func updateFolderTitle(_ id: SnippetFolder.ID, title: String)
     func updateFolderIsEnabled(_ id: SnippetFolder.ID, isEnabled: Bool)
     func updateFolderIndexes(_ folderIDs: [SnippetFolder.ID])
@@ -177,6 +179,54 @@ final class SnippetRepository: SnippetRepositoryProtocol {
                     details.append(SnippetFolderDetail(folder: insertedFolder, snippets: insertedSnippets))
                 }
                 return details
+            }
+        }
+    }
+
+    func restoreFolders(_ folders: [SnippetFolderDetail], replaceExisting: Bool) -> [SnippetFolderDetail]? {
+        withErrorReporting {
+            try database.write { database in
+                if replaceExisting {
+                    try SnippetFolder.delete().execute(database)
+                }
+                let startingIndex: Int
+                if replaceExisting {
+                    startingIndex = 0
+                } else {
+                    let lastIndex = try SnippetFolder.order { $0.index.desc() }
+                        .select(\.index)
+                        .fetchOne(database) ?? -1
+                    startingIndex = lastIndex + 1
+                }
+
+                var restoredDetails = [SnippetFolderDetail]()
+                for (folderOffset, detail) in folders.enumerated() {
+                    let existingFolder = try SnippetFolder.find(detail.folder.id).fetchOne(database)
+                    let folderID = existingFolder == nil || replaceExisting ? detail.folder.id : SnippetFolder.ID(rawValue: UUID())
+                    let folder = SnippetFolder(
+                        id: folderID,
+                        title: detail.folder.title,
+                        index: replaceExisting ? folderOffset : startingIndex + folderOffset,
+                        isEnabled: detail.folder.isEnabled
+                    )
+                    try SnippetFolder.upsert { folder }.execute(database)
+
+                    let snippets = detail.snippets.enumerated().map { snippetOffset, snippet in
+                        let existingSnippet = try? Snippet.find(snippet.id).fetchOne(database)
+                        let snippetID = existingSnippet == nil || replaceExisting ? snippet.id : Snippet.ID(rawValue: UUID())
+                        return Snippet(
+                            id: snippetID,
+                            folderID: folderID,
+                            title: snippet.title,
+                            content: snippet.content,
+                            index: snippetOffset,
+                            isEnabled: snippet.isEnabled
+                        )
+                    }
+                    try Snippet.upsert { snippets }.execute(database)
+                    restoredDetails.append(SnippetFolderDetail(folder: folder, snippets: snippets))
+                }
+                return restoredDetails
             }
         }
     }

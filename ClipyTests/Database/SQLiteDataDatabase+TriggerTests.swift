@@ -38,7 +38,8 @@ struct SQLiteDataDatabaseTriggerTests {
                     ocrText: nil,
                     pasteboardTypes: [.string],
                     createdAt: 1,
-                    updateAt: 1
+                    updateAt: 1,
+                    isPinned: false
                 )
             }
             .execute(database)

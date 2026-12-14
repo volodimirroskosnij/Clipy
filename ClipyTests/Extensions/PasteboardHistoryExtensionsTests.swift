@@ -151,7 +151,8 @@ private extension PasteboardHistoryExtensionsTests {
             ocrText: nil,
             pasteboardTypes: pasteboardTypes,
             createdAt: 1,
-            updateAt: 1
+            updateAt: 1,
+            isPinned: false
         )
     }
 }

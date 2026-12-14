@@ -20,5 +20,6 @@ extension DatabaseMigrator {
         registerMigrationV5()
         registerMigrationV6()
         registerMigrationV7()
+        registerMigrationV8()
     }
 }

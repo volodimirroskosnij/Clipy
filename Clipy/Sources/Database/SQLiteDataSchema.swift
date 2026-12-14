@@ -26,6 +26,7 @@ struct PasteboardHistory: Identifiable, Equatable {
     let pasteboardTypes: [NSPasteboard.PasteboardType]
     let createdAt: Int
     let updateAt: Int
+    let isPinned: Bool
 }
 
 @Table

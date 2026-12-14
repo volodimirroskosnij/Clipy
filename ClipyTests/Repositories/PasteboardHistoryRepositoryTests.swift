@@ -344,7 +344,8 @@ struct PasteboardHistoryRepositoryTests {
                 ocrText: nil,
                 pasteboardTypes: [.string],
                 createdAt: 1,
-                updateAt: 2
+                updateAt: 2,
+                isPinned: false
             )
         )
         #expect(
@@ -434,7 +435,13 @@ private extension PasteboardContent {
 }
 
 private extension PasteboardHistory {
-    init(id: PasteboardHistory.ID, contentHash: String, title: String, updateAt: Int) {
+    init(
+        id: PasteboardHistory.ID,
+        contentHash: String,
+        title: String,
+        updateAt: Int,
+        isPinned: Bool = false
+    ) {
         self.init(
             id: id,
             contentHash: contentHash,
@@ -442,7 +449,8 @@ private extension PasteboardHistory {
             ocrText: nil,
             pasteboardTypes: [.string],
             createdAt: updateAt,
-            updateAt: updateAt
+            updateAt: updateAt,
+            isPinned: isPinned
         )
     }
 }

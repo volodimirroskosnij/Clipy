@@ -1,6 +1,6 @@
 import Foundation
 
-enum HistoryClearInterval: Int, CaseIterable {
+enum HistoryClearInterval: Int, CaseIterable, Codable {
     case fiveMinutes = 300
     case thirtyMinutes = 1800
     case oneHour = 3600

@@ -30,11 +30,14 @@ protocol PasteboardHistoryRepositoryProtocol {
     func fetchHistory(id: PasteboardHistory.ID) -> PasteboardHistory?
     func fetchHistoryID(contentHash: String) -> PasteboardHistory.ID?
     func fetchContent(id: PasteboardHistory.ID) -> PasteboardContent?
+    func fetchPinnedCount() -> Int
 
     func save(id: PasteboardHistory.ID, content: PasteboardContent, updateAt: Int)
     func updateOCRText(id: PasteboardHistory.ID, ocrText: String)
+    func togglePinned(id: PasteboardHistory.ID)
+    func unpinAll()
     func deleteHistory(id: PasteboardHistory.ID)
-    func deleteAll()
+    func deleteAll(includingPinned: Bool)
     func deleteOverflowingHistories(sortsByCreatedAt: Bool, maxHistorySize: Int)
 }
 
@@ -42,13 +45,17 @@ extension PasteboardHistoryRepositoryProtocol {
     func save(id: PasteboardHistory.ID, content: PasteboardContent, at date: Date = .now) {
         save(id: id, content: content, updateAt: Int(date.timeIntervalSince1970))
     }
+
+    func deleteAll() {
+        deleteAll(includingPinned: false)
+    }
 }
 
 final class PasteboardHistoryRepository: PasteboardHistoryRepositoryProtocol {
     @Dependency(\.defaultDatabase)
     private var database
 
-    @FetchAll(PasteboardHistory.all.order { $0.updateAt.desc() })
+    @FetchAll(PasteboardHistory.all.order { ($0.isPinned.desc(), $0.updateAt.desc()) })
     private var histories
 
     func observeHistories() -> AnyPublisher<[PasteboardHistory], Never> {
@@ -66,9 +73,9 @@ final class PasteboardHistoryRepository: PasteboardHistoryRepositoryProtocol {
                     .all
                     .order { columns in
                         if sortsByCreatedAt {
-                            columns.createdAt.desc()
+                            (columns.isPinned.desc(), columns.createdAt.desc())
                         } else {
-                            columns.updateAt.desc()
+                            (columns.isPinned.desc(), columns.updateAt.desc())
                         }
                     }
                     .limit(limit)
@@ -114,9 +121,9 @@ final class PasteboardHistoryRepository: PasteboardHistoryRepositoryProtocol {
                 .join(PasteboardHistory.all) { $0.id.eq($1.id) }
                 .order { _, histories in
                     if sortsByCreatedAt {
-                        histories.createdAt.desc()
+                        (histories.isPinned.desc(), histories.createdAt.desc())
                     } else {
-                        histories.updateAt.desc()
+                        (histories.isPinned.desc(), histories.updateAt.desc())
                     }
                 }
                 .limit(limit)
@@ -173,6 +180,14 @@ final class PasteboardHistoryRepository: PasteboardHistoryRepositoryProtocol {
         }
     }
 
+    func fetchPinnedCount() -> Int {
+        withErrorReporting {
+            try database.read { database in
+                try PasteboardHistory.where(\.isPinned).fetchCount(database)
+            }
+        } ?? 0
+    }
+
     func save(id: PasteboardHistory.ID, content: PasteboardContent, updateAt: Int) {
         withErrorReporting {
             try database.write { database in
@@ -186,7 +201,8 @@ final class PasteboardHistoryRepository: PasteboardHistoryRepositoryProtocol {
                     ocrText: existingHistory?.ocrText,
                     pasteboardTypes: existingHistory?.pasteboardTypes ?? content.types,
                     createdAt: existingHistory?.createdAt ?? updateAt,
-                    updateAt: updateAt
+                    updateAt: updateAt,
+                    isPinned: existingHistory?.isPinned ?? false
                 )
                 try PasteboardHistory
                     .upsert { history }
@@ -222,6 +238,29 @@ final class PasteboardHistoryRepository: PasteboardHistoryRepositoryProtocol {
         }
     }
 
+    func togglePinned(id: PasteboardHistory.ID) {
+        withErrorReporting {
+            try database.write { database in
+                guard let history = try PasteboardHistory.find(id).fetchOne(database) else { return }
+                try PasteboardHistory
+                    .find(id)
+                    .update { $0.isPinned = !history.isPinned }
+                    .execute(database)
+            }
+        }
+    }
+
+    func unpinAll() {
+        withErrorReporting {
+            try database.write { database in
+                try PasteboardHistory
+                    .where(\.isPinned)
+                    .update { $0.isPinned = false }
+                    .execute(database)
+            }
+        }
+    }
+
     func deleteHistory(id: PasteboardHistory.ID) {
         withErrorReporting {
             try database.write { database in
@@ -233,22 +272,30 @@ final class PasteboardHistoryRepository: PasteboardHistoryRepositoryProtocol {
         }
     }
 
-    func deleteAll() {
+    func deleteAll(includingPinned: Bool = false) {
         withErrorReporting {
             try database.write { database in
-                try PasteboardHistory.delete().execute(database)
+                if includingPinned {
+                    try PasteboardHistory.delete().execute(database)
+                } else {
+                    try PasteboardHistory
+                        .where { !$0.isPinned }
+                        .delete()
+                        .execute(database)
+                }
             }
         }
     }
 
     func deleteOverflowingHistories(sortsByCreatedAt: Bool, maxHistorySize: Int) {
         guard maxHistorySize > 0 else {
-            deleteAll()
+            deleteAll(includingPinned: false)
             return
         }
         withErrorReporting {
             try database.write { database in
                 let deletingIDs = try PasteboardHistory
+                    .where { !$0.isPinned }
                     .order { columns in
                         if sortsByCreatedAt {
                             columns.createdAt.desc()

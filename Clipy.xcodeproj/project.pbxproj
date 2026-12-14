@@ -42,6 +42,7 @@
 		C57100012FCAE00000C8F965 /* SnippetRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C57100002FCAE00000C8F965 /* SnippetRepositoryTests.swift */; };
 		C57100032FCEB00000C8F965 /* PasteboardHistoryRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = C57100022FCEB00000C8F965 /* PasteboardHistoryRepository.swift */; };
 		C57100052FCEB01000C8F965 /* PasteboardHistoryRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C57100042FCEB01000C8F965 /* PasteboardHistoryRepositoryTests.swift */; };
+		C5C010AA309A000F00000001 /* PasteboardHistoryRepositoryPinningTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5C010AA309A000F00000002 /* PasteboardHistoryRepositoryPinningTests.swift */; };
 		C57100072FCEB02000C8F965 /* PasteboardContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = C57100062FCEB02000C8F965 /* PasteboardContent.swift */; };
 		C571000A2FCEB03000C8F965 /* PasteboardContentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C571000B2FCEB03000C8F965 /* PasteboardContentTests.swift */; };
 		C57100112FCEB45000C8F965 /* NSImage+ResizeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C57100102FCEB45000C8F965 /* NSImage+ResizeTests.swift */; };
@@ -94,6 +95,12 @@
 		C5F1AC0B30190004AA11000B /* SQLiteDataMigratorTests+V6.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5F1AC0C30190004AA11000C /* SQLiteDataMigratorTests+V6.swift */; };
 		C5C010AA309A000600000001 /* SQLiteDataMigrator+V7.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5C010AA309A000600000002 /* SQLiteDataMigrator+V7.swift */; };
 		C5C010AA309A000700000001 /* SQLiteDataMigratorTests+V7.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5C010AA309A000700000002 /* SQLiteDataMigratorTests+V7.swift */; };
+		C5C010AA309A000900000001 /* SQLiteDataMigrator+V8.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5C010AA309A000900000002 /* SQLiteDataMigrator+V8.swift */; };
+		C5C010AA309A000A00000001 /* PasteTextTransform.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5C010AA309A000A00000002 /* PasteTextTransform.swift */; };
+		C5C010AA309A000B00000001 /* BackupService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5C010AA309A000B00000002 /* BackupService.swift */; };
+		C5C010AA309A000C00000001 /* SQLiteDataMigratorTests+V8.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5C010AA309A000C00000002 /* SQLiteDataMigratorTests+V8.swift */; };
+		C5C010AA309A000D00000001 /* PasteTextTransformTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5C010AA309A000D00000002 /* PasteTextTransformTests.swift */; };
+		C5C010AA309A000E00000001 /* ClipyBackupTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5C010AA309A000E00000002 /* ClipyBackupTests.swift */; };
 		C5F1AD0130190005AA110001 /* TextRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5F1AD0230190005AA110002 /* TextRecognizer.swift */; };
 		C5F1AD0430190005AA110004 /* TextRecognizerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5F1AD0530190005AA110005 /* TextRecognizerTests.swift */; };
 		C5F1B7331FF74A2D00D2DA83 /* NSPasteboard+Deprecated.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5F1B7321FF74A2D00D2DA83 /* NSPasteboard+Deprecated.swift */; };
@@ -199,6 +206,7 @@
 		C57100002FCAE00000C8F965 /* SnippetRepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnippetRepositoryTests.swift; sourceTree = "<group>"; };
 		C57100022FCEB00000C8F965 /* PasteboardHistoryRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasteboardHistoryRepository.swift; sourceTree = "<group>"; };
 		C57100042FCEB01000C8F965 /* PasteboardHistoryRepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasteboardHistoryRepositoryTests.swift; sourceTree = "<group>"; };
+		C5C010AA309A000F00000002 /* PasteboardHistoryRepositoryPinningTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasteboardHistoryRepositoryPinningTests.swift; sourceTree = "<group>"; };
 		C57100062FCEB02000C8F965 /* PasteboardContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasteboardContent.swift; sourceTree = "<group>"; };
 		C571000B2FCEB03000C8F965 /* PasteboardContentTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasteboardContentTests.swift; sourceTree = "<group>"; };
 		C57100102FCEB45000C8F965 /* NSImage+ResizeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSImage+ResizeTests.swift"; sourceTree = "<group>"; };
@@ -242,6 +250,12 @@
 		C5F1AC0C30190004AA11000C /* SQLiteDataMigratorTests+V6.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SQLiteDataMigratorTests+V6.swift"; sourceTree = "<group>"; };
 		C5C010AA309A000600000002 /* SQLiteDataMigrator+V7.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SQLiteDataMigrator+V7.swift"; sourceTree = "<group>"; };
 		C5C010AA309A000700000002 /* SQLiteDataMigratorTests+V7.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SQLiteDataMigratorTests+V7.swift"; sourceTree = "<group>"; };
+		C5C010AA309A000900000002 /* SQLiteDataMigrator+V8.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SQLiteDataMigrator+V8.swift"; sourceTree = "<group>"; };
+		C5C010AA309A000A00000002 /* PasteTextTransform.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasteTextTransform.swift; sourceTree = "<group>"; };
+		C5C010AA309A000B00000002 /* BackupService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackupService.swift; sourceTree = "<group>"; };
+		C5C010AA309A000C00000002 /* SQLiteDataMigratorTests+V8.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SQLiteDataMigratorTests+V8.swift"; sourceTree = "<group>"; };
+		C5C010AA309A000D00000002 /* PasteTextTransformTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasteTextTransformTests.swift; sourceTree = "<group>"; };
+		C5C010AA309A000E00000002 /* ClipyBackupTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipyBackupTests.swift; sourceTree = "<group>"; };
 		C5F1AD0230190005AA110002 /* TextRecognizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextRecognizer.swift; sourceTree = "<group>"; };
 		C5F1AD0530190005AA110005 /* TextRecognizerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextRecognizerTests.swift; sourceTree = "<group>"; };
 		C5F1B7321FF74A2D00D2DA83 /* NSPasteboard+Deprecated.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSPasteboard+Deprecated.swift"; sourceTree = "<group>"; };
@@ -492,6 +506,7 @@
 			isa = PBXGroup;
 			children = (
 				C57100042FCEB01000C8F965 /* PasteboardHistoryRepositoryTests.swift */,
+				C5C010AA309A000F00000002 /* PasteboardHistoryRepositoryPinningTests.swift */,
 				C57100002FCAE00000C8F965 /* SnippetRepositoryTests.swift */,
 			);
 			path = Repositories;
@@ -503,6 +518,7 @@
 				C522FB982FCC019100E61800 /* PasteboardAvailableTypeTests.swift */,
 				C5A900053035000100000001 /* PasteboardTypeSettingsTests.swift */,
 				C571000B2FCEB03000C8F965 /* PasteboardContentTests.swift */,
+				C5C010AA309A000D00000002 /* PasteTextTransformTests.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -568,6 +584,7 @@
 				C5F1AC0630190004AA110006 /* SQLiteDataMigrator+V5.swift */,
 				C5F1AC0A30190004AA11000A /* SQLiteDataMigrator+V6.swift */,
 				C5C010AA309A000600000002 /* SQLiteDataMigrator+V7.swift */,
+				C5C010AA309A000900000002 /* SQLiteDataMigrator+V8.swift */,
 			);
 			path = Migrations;
 			sourceTree = "<group>";
@@ -583,6 +600,7 @@
 				C5F1AC0830190004AA110008 /* SQLiteDataMigratorTests+V5.swift */,
 				C5F1AC0C30190004AA11000C /* SQLiteDataMigratorTests+V6.swift */,
 				C5C010AA309A000700000002 /* SQLiteDataMigratorTests+V7.swift */,
+				C5C010AA309A000C00000002 /* SQLiteDataMigratorTests+V8.swift */,
 			);
 			path = Migrations;
 			sourceTree = "<group>";
@@ -619,6 +637,7 @@
 				FA0D5CE71DDCC61600AC9052 /* ClipService.swift */,
 				FAE911B81DE045E2008A4BEC /* HotKeyService.swift */,
 				FAC0DCF01DE576F300309C49 /* PasteService.swift */,
+				C5C010AA309A000B00000002 /* BackupService.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -690,6 +709,7 @@
 			children = (
 				FA1DB4A51DDCB443007F95C8 /* MenuType.swift */,
 				AE6DE532F23946A186321038 /* MenuSearchScope.swift */,
+				C5C010AA309A000A00000002 /* PasteTextTransform.swift */,
 				FA1DB4CC1DDCB479007F95C8 /* ApplicationInformation.swift */,
 				C57100062FCEB02000C8F965 /* PasteboardContent.swift */,
 				C522FB942FCBD69A00E61800 /* PasteboardAvailableType.swift */,
@@ -799,6 +819,7 @@
 				C571000C2FCEB03000C8F965 /* Models */,
 				C5700B4F2FC5C8C800C8F965 /* Repositories */,
 				FA08EDF71D1FED7D000D1D13 /* HotKeyServiceTests.swift */,
+				C5C010AA309A000E00000002 /* ClipyBackupTests.swift */,
 				FA6167931D3ACCB90049FA14 /* DraggedDataTests.swift */,
 				FAC43DDC1B35D8B100C06102 /* Supporting Files */,
 			);
@@ -988,6 +1009,8 @@
 				3B4A0549C9354CBD8A3FB35A /* Pasteboard.swift in Sources */,
 				C54C29D52FC3E20000EF30FB /* SQLiteDataDatabase.swift in Sources */,
 				FAC0DCF11DE576F300309C49 /* PasteService.swift in Sources */,
+				C5C010AA309A000A00000001 /* PasteTextTransform.swift in Sources */,
+				C5C010AA309A000B00000001 /* BackupService.swift in Sources */,
 				FA1DB4B81DDCB452007F95C8 /* NSLock+Clipy.swift in Sources */,
 				C57235112FF24ADE002158F7 /* NSMenuExtensions.swift in Sources */,
 				C5700B412FC40ABF00C8F965 /* SnippetFolderDetail.swift in Sources */,
@@ -1046,6 +1069,7 @@
 				C5F1AC0530190004AA110005 /* SQLiteDataMigrator+V5.swift in Sources */,
 				C5F1AC0930190004AA110009 /* SQLiteDataMigrator+V6.swift in Sources */,
 				C5C010AA309A000600000001 /* SQLiteDataMigrator+V7.swift in Sources */,
+				C5C010AA309A000900000001 /* SQLiteDataMigrator+V8.swift in Sources */,
 			);
 		};
 		FAC43DD41B35D8B100C06102 /* Sources */ = {
@@ -1064,6 +1088,9 @@
 				C5F1AC0730190004AA110007 /* SQLiteDataMigratorTests+V5.swift in Sources */,
 				C5F1AC0B30190004AA11000B /* SQLiteDataMigratorTests+V6.swift in Sources */,
 				C5C010AA309A000700000001 /* SQLiteDataMigratorTests+V7.swift in Sources */,
+				C5C010AA309A000C00000001 /* SQLiteDataMigratorTests+V8.swift in Sources */,
+				C5C010AA309A000D00000001 /* PasteTextTransformTests.swift in Sources */,
+				C5C010AA309A000E00000001 /* ClipyBackupTests.swift in Sources */,
 				C5348FB130008FE4008DFEB3 /* WaitUntil.swift in Sources */,
 				C567A8A23026E9510070292B /* UserDefaultsCodableMigrationTests.swift in Sources */,
 				FA08EDF81D1FED7D000D1D13 /* HotKeyServiceTests.swift in Sources */,
@@ -1076,6 +1103,7 @@
 				C5E8EE722FFA46F400270F1F /* StringExtensionsTests.swift in Sources */,
 				C5A20002303A000200000001 /* BundleExtensionsTests.swift in Sources */,
 				C57100052FCEB01000C8F965 /* PasteboardHistoryRepositoryTests.swift in Sources */,
+				C5C010AA309A000F00000001 /* PasteboardHistoryRepositoryPinningTests.swift in Sources */,
 				C50767032FDA7B52004EF448 /* SQLiteDataDatabase+TriggerTests.swift in Sources */,
 				C522FB992FCC019100E61800 /* PasteboardAvailableTypeTests.swift in Sources */,
 				C5A900063035000100000001 /* PasteboardTypeSettingsTests.swift in Sources */,
@@ -1254,6 +1282,72 @@
 			};
 			name = Release;
 		};
+		FAC43DE81B35D8B100C06102 /* Testing configuration for PBXProject "Clipy" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Testing;
+		};
 		FAC43DE31B35D8B100C06102 /* Debug configuration for PBXNativeTarget "Clipy" */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = C5208B882FC6E7FF00BC4568 /* Clipy.xcconfig */;
@@ -1306,6 +1400,20 @@
 			};
 			name = Release;
 		};
+		FAC43DE91B35D8B100C06102 /* Testing configuration for PBXNativeTarget "Clipy" */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = C5208B882FC6E7FF00BC4568 /* Clipy.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				AUTOMATION_APPLE_EVENTS = NO;
+				ENABLE_HARDENED_RUNTIME = NO;
+				INFOPLIST_FILE = "Clipy/Supporting Files/Info.plist";
+				OTHER_LDFLAGS = "-ObjC";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.clipy-app.Clipy.debug";
+			};
+			name = Testing;
+		};
 		FAC43DE61B35D8B100C06102 /* Debug configuration for PBXNativeTarget "ClipyTests" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -1334,6 +1442,20 @@
 			};
 			name = Release;
 		};
+		FAC43DEA1B35D8B100C06102 /* Testing configuration for PBXNativeTarget "ClipyTests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				INFOPLIST_FILE = ClipyTests/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.clipyapp.$(PRODUCT_NAME:rfc1034identifier)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Clipy.app/Contents/MacOS/Clipy";
+			};
+			name = Testing;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -1342,6 +1464,7 @@
 			buildConfigurations = (
 				FAC43DE01B35D8B100C06102 /* Debug configuration for PBXProject "Clipy" */,
 				FAC43DE11B35D8B100C06102 /* Release configuration for PBXProject "Clipy" */,
+				FAC43DE81B35D8B100C06102 /* Testing configuration for PBXProject "Clipy" */,
 			);
 			defaultConfigurationName = Release;
 		};
@@ -1350,6 +1473,7 @@
 			buildConfigurations = (
 				FAC43DE31B35D8B100C06102 /* Debug configuration for PBXNativeTarget "Clipy" */,
 				FAC43DE41B35D8B100C06102 /* Release configuration for PBXNativeTarget "Clipy" */,
+				FAC43DE91B35D8B100C06102 /* Testing configuration for PBXNativeTarget "Clipy" */,
 			);
 			defaultConfigurationName = Release;
 		};
@@ -1358,6 +1482,7 @@
 			buildConfigurations = (
 				FAC43DE61B35D8B100C06102 /* Debug configuration for PBXNativeTarget "ClipyTests" */,
 				FAC43DE71B35D8B100C06102 /* Release configuration for PBXNativeTarget "ClipyTests" */,
+				FAC43DEA1B35D8B100C06102 /* Testing configuration for PBXNativeTarget "ClipyTests" */,
 			);
 			defaultConfigurationName = Release;
 		};

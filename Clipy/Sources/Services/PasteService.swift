@@ -26,6 +26,8 @@ final class PasteService {
 
     @Dependency(\.clipService)
     private var clipService
+    @Dependency(\.pasteboard)
+    private var pasteboard
     @Dependency(\.pasteboardHistoryRepository)
     private var pasteboardHistoryRepository
     @Dependency(\.snippetRepository)
@@ -43,6 +45,16 @@ final class PasteService {
     private var pastesAndDeletesHistoryWithModifier
     @Shared(.pasteAndDeleteHistoryModifier)
     private var pasteAndDeleteHistoryModifier
+    @Shared(.pinsHistoryWithModifier)
+    private var pinsHistoryWithModifier
+    @Shared(.historyPinModifier)
+    private var historyPinModifier
+    @Shared(.alwaysPasteAsPlainText)
+    private var alwaysPasteAsPlainText
+    @Shared(.trimsWhitespaceOnPaste)
+    private var trimsWhitespaceOnPaste
+    @Shared(.stripsTrackingParametersFromURLs)
+    private var stripsTrackingParametersFromURLs
     @Shared(.pastesAutomatically)
     private var pastesAutomatically
 
@@ -75,11 +87,17 @@ extension PasteService {
             return
         }
         // Handling modifier actions
-        let isPastePlainText = pastesPlainTextWithModifier && isPressedModifier(plainTextPasteModifier, in: modifierFlags)
+        let isPlainTextModifierPressed = pastesPlainTextWithModifier && isPressedModifier(plainTextPasteModifier, in: modifierFlags)
+        let isPastePlainText = alwaysPasteAsPlainText || isPlainTextModifierPressed
         let isPasteAndDeleteHistory = pastesAndDeletesHistoryWithModifier && isPressedModifier(pasteAndDeleteHistoryModifier, in: modifierFlags)
         let isDeleteHistory = deletesHistoryWithModifier && isPressedModifier(historyDeletionModifier, in: modifierFlags)
-        if isDeleteHistory && !isPastePlainText && !isPasteAndDeleteHistory {
+        let isPinHistory = pinsHistoryWithModifier && isPressedModifier(historyPinModifier, in: modifierFlags)
+        if isDeleteHistory && !isPlainTextModifierPressed && !isPasteAndDeleteHistory {
             clipService.delete(id: id)
+            return
+        }
+        if isPinHistory && !isPlainTextModifierPressed && !isDeleteHistory && !isPasteAndDeleteHistory {
+            clipService.togglePinned(id: id)
             return
         }
 
@@ -87,7 +105,21 @@ extension PasteService {
             copyToPasteboard: { [weak self] pasteboard in
                 guard let self else { return }
                 if isPastePlainText {
-                    write(content.stringValue ?? "", to: pasteboard)
+                    let text = PasteTextTransform.cleanPasteText(
+                        content.stringValue ?? "",
+                        trimWhitespace: trimsWhitespaceOnPaste,
+                        stripTrackingURLs: stripsTrackingParametersFromURLs
+                    )
+                    write(text, to: pasteboard)
+                } else if stripsTrackingParametersFromURLs,
+                          content.types.allSatisfy({ $0 == .string || $0 == .URL }),
+                          let raw = content.stringValue {
+                    let cleaned = PasteTextTransform.stripTrackingParameters(in: raw)
+                    if cleaned != raw {
+                        write(cleaned, to: pasteboard)
+                    } else {
+                        content.writeObjects(to: pasteboard)
+                    }
                 } else {
                     content.writeObjects(to: pasteboard)
                 }
@@ -99,6 +131,37 @@ extension PasteService {
                 }
             }
         )
+    }
+
+    func transformAndPasteLatest(_ transform: PasteTextTransform) {
+        guard let sourceText = latestTransformableText() else {
+            NSSound.beep()
+            return
+        }
+        let transformed = PasteTextTransform.apply(transform, to: sourceText)
+        paste(
+            copyToPasteboard: { [weak self] pasteboard in
+                self?.write(transformed, to: pasteboard)
+            }
+        )
+    }
+
+    private func latestTransformableText() -> String? {
+        if let currentString = pasteboard.string(forType: .string), !currentString.isEmpty {
+            return currentString
+        }
+        let details = pasteboardHistoryRepository.fetchHistoryDetails(
+            sortsByCreatedAt: false,
+            includesThumbnailAsset: false,
+            limit: 20
+        )
+        for detail in details {
+            if let text = pasteboardHistoryRepository.fetchContent(id: detail.history.id)?.stringValue,
+               !text.isEmpty {
+                return text
+            }
+        }
+        return nil
     }
 
     func paste(id: Snippet.ID) {

@@ -58,9 +58,13 @@ extension NSMenuBuilder {
         }
 
         menu.addItem(.separator())
+        addTransformMenuItem(menu, hasTextHistory: histories.contains { !$0.history.title.isEmpty })
+        if histories.contains(where: \.history.isPinned) {
+            menu.addItem(NSMenuItem(title: String(localized: .unpinAll), action: #selector(AppDelegate.unpinAllHistory)))
+        }
         if showsClearHistoryMenuItem {
             let item = NSMenuItem(title: String(localized: .clearHistory), action: #selector(AppDelegate.clearAllHistory))
-            item.isEnabled = !histories.isEmpty
+            item.isEnabled = histories.contains { !$0.history.isPinned }
             menu.addItem(item)
         }
         menu.addItem(NSMenuItem(title: String(localized: .editSnippets), action: #selector(AppDelegate.showSnippetEditorWindow)))
@@ -97,8 +101,9 @@ extension NSMenuBuilder {
 extension NSMenuBuilder {
     func makeClipMenuItem(_ historyDetail: PasteboardHistoryDetail, index: Int, listNumber: Int, font: NSFont) -> NSMenuItem {
         let history = historyDetail.history
+        let title = history.isPinned ? "📌 \(history.menuTitle)" : history.menuTitle
         return NSMenuItem(
-            attributedTitle: numberedMenuTitle(history.menuTitle, listNumber: listNumber),
+            attributedTitle: numberedMenuTitle(title, listNumber: listNumber),
             action: #selector(AppDelegate.selectClipMenuItem(_:)),
             representedObject: history.id,
             keyEquivalent: historyKeyEquivalent(at: index),
@@ -150,16 +155,35 @@ private extension NSMenuBuilder {
     }
 
     func addHistoryItems(_ menu: NSMenu, details historyDetails: [PasteboardHistoryDetail]) {
+        let pinnedDetails = historyDetails.filter(\.history.isPinned)
+        let regularDetails = historyDetails.filter { !$0.history.isPinned }
+        let firstIndex = firstItemNumber
+
+        if !pinnedDetails.isEmpty {
+            menu.addItem(.sectionHeader(title: String(localized: .pinned)))
+            for (index, detail) in pinnedDetails.enumerated() {
+                menu.addItem(
+                    makeClipMenuItem(
+                        detail,
+                        index: index,
+                        listNumber: firstIndex + index,
+                        font: menu.font
+                    )
+                )
+            }
+            menu.addItem(.separator())
+        }
+
         menu.addItem(.sectionHeader(title: String(localized: .history)))
 
-        let firstIndex = firstItemNumber
-        let inlineCount = min(max(inlineMenuItemLimit, 0), historyDetails.count)
-        for (index, detail) in historyDetails.prefix(inlineCount).enumerated() {
-            menu.addItem(makeClipMenuItem(detail, index: index, listNumber: firstIndex + index, font: menu.font))
+        let inlineCount = min(max(inlineMenuItemLimit, 0), regularDetails.count)
+        for (index, detail) in regularDetails.prefix(inlineCount).enumerated() {
+            let keyIndex = pinnedDetails.count + index
+            menu.addItem(makeClipMenuItem(detail, index: keyIndex, listNumber: firstIndex + index, font: menu.font))
         }
         let folderSize = max(folderMenuItemLimit, 1)
-        for offset in stride(from: inlineCount, to: historyDetails.count, by: folderSize) {
-            let end = offset + min(folderSize, historyDetails.count - offset)
+        for offset in stride(from: inlineCount, to: regularDetails.count, by: folderSize) {
+            let end = offset + min(folderSize, regularDetails.count - offset)
             let title = MonospacedDigitFormatter.rangeTitle(
                 firstNumber: firstIndex + offset, lastNumber: firstIndex + end - 1
             )
@@ -167,15 +191,34 @@ private extension NSMenuBuilder {
             folder.attributedTitle = title
             if let submenu = folder.submenu {
                 for index in offset..<end {
+                    let keyIndex = pinnedDetails.count + index
                     submenu.addItem(
                         makeClipMenuItem(
-                            historyDetails[index], index: index, listNumber: firstIndex + index - offset, font: submenu.font
+                            regularDetails[index], index: keyIndex, listNumber: firstIndex + index - offset, font: submenu.font
                         )
                     )
                 }
             }
             menu.addItem(folder)
         }
+    }
+
+    func addTransformMenuItem(_ menu: NSMenu, hasTextHistory: Bool) {
+        let submenu = NSMenu(title: String(localized: .transformAndPaste))
+        for transform in PasteTextTransform.allCases {
+            let item = NSMenuItem(
+                title: transform.title,
+                action: #selector(AppDelegate.transformAndPasteLatest(_:))
+            )
+            item.representedObject = transform.rawValue
+            submenu.addItem(item)
+        }
+        let parentItem = NSMenuItem(title: String(localized: .transformAndPaste), action: nil)
+        parentItem.submenu = submenu
+        parentItem.image = symbolImage("wand.and.stars", font: menu.font)
+        parentItem.preferVisibleImage()
+        parentItem.isEnabled = hasTextHistory || NSPasteboard.general.string(forType: .string)?.isEmpty == false
+        menu.addItem(parentItem)
     }
 
     func addSnippetItems(_ menu: NSMenu, details: [SnippetFolderDetail]) {

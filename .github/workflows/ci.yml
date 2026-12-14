@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Select Xcode 16.4+
+        run: |
+          if [ -d "/Applications/Xcode_16.4.app" ]; then
+            sudo xcode-select -s "/Applications/Xcode_16.4.app"
+          fi
+          xcodebuild -version
+
+      - name: Resolve Swift packages
+        run: |
+          xcodebuild -resolvePackageDependencies \
+            -project Clipy.xcodeproj \
+            -scheme Clipy
+
+      - name: Build Release
+        run: |
+          xcodebuild build \
+            -project Clipy.xcodeproj \
+            -scheme Clipy \
+            -configuration Release \
+            -derivedDataPath .build/DerivedData \
+            -skipPackagePluginValidation \
+            -skipMacroValidation
+
+      - name: Run ColorCodes package tests
+        run: swift test --package-path Packages/ColorCodes
+
+      - name: Run ClipyTests
+        run: |
+          xcodebuild test \
+            -project Clipy.xcodeproj \
+            -scheme Clipy \
+            -testPlan Clipy \
+            -only-testing:ClipyTests \
+            -destination 'platform=macOS' \
+            -derivedDataPath .build/DerivedData \
+            -skipPackagePluginValidation \
+            -skipMacroValidation \
+            ONLY_ACTIVE_ARCH=YES \
+            ENABLE_TESTABILITY=YES

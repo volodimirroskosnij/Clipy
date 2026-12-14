@@ -63,6 +63,43 @@ extension LocalizedStringResource {
     static var snippet: LocalizedStringResource {
         LocalizedStringResource("Snippet", defaultValue: "Snippet", bundle: .main)
     }
+    static var pinned: LocalizedStringResource {
+        LocalizedStringResource("Pinned", defaultValue: "Pinned", bundle: .main)
+    }
+    static var unpinAll: LocalizedStringResource {
+        LocalizedStringResource("Unpin All", defaultValue: "Unpin All", bundle: .main)
+    }
+    static var transformAndPaste: LocalizedStringResource {
+        LocalizedStringResource("Transform & Paste", defaultValue: "Transform & Paste", bundle: .main)
+    }
+    static var transformPlainText: LocalizedStringResource {
+        LocalizedStringResource("Plain Text", defaultValue: "Plain Text", bundle: .main)
+    }
+    static var transformTrimWhitespace: LocalizedStringResource {
+        LocalizedStringResource("Trim Whitespace & Newlines", defaultValue: "Trim Whitespace & Newlines", bundle: .main)
+    }
+    static var transformUppercase: LocalizedStringResource {
+        LocalizedStringResource("UPPERCASE", defaultValue: "UPPERCASE", bundle: .main)
+    }
+    static var transformLowercase: LocalizedStringResource {
+        LocalizedStringResource("lowercase", defaultValue: "lowercase", bundle: .main)
+    }
+    static var transformTitleCase: LocalizedStringResource {
+        LocalizedStringResource("Title Case", defaultValue: "Title Case", bundle: .main)
+    }
+    static var transformSingleLine: LocalizedStringResource {
+        LocalizedStringResource("Single Line", defaultValue: "Single Line", bundle: .main)
+    }
+    static var transformStripTrackingURLs: LocalizedStringResource {
+        LocalizedStringResource("Clean Tracking URLs", defaultValue: "Clean Tracking URLs", bundle: .main)
+    }
+    static func unsupportedBackupSchemaVersion(_ version: Int) -> LocalizedStringResource {
+        LocalizedStringResource(
+            "Unsupported backup schema version: %lld",
+            defaultValue: "Unsupported backup schema version: \(version)",
+            bundle: .main
+        )
+    }
     static var youCanChangeThisLaterInSettings: LocalizedStringResource {
         LocalizedStringResource("You can change this later in Settings.", defaultValue: "You can change this later in Settings.", bundle: .main)
     }
@@ -358,6 +395,48 @@ extension LocalizedStringResource {
         }
         static var px: LocalizedStringResource {
             LocalizedStringResource("px", defaultValue: "px", table: "Settings", bundle: .main)
+        }
+        static var pinOrUnpinFromHistory: LocalizedStringResource {
+            LocalizedStringResource("Pin / Unpin from history", defaultValue: "Pin / Unpin from history", table: "Settings", bundle: .main)
+        }
+        static var alwaysPasteAsPlainText: LocalizedStringResource {
+            LocalizedStringResource("Always paste as plain text", defaultValue: "Always paste as plain text", table: "Settings", bundle: .main)
+        }
+        static var trimWhitespaceOnPlainTextPaste: LocalizedStringResource {
+            LocalizedStringResource("Trim whitespace when pasting plain text", defaultValue: "Trim whitespace when pasting plain text", table: "Settings", bundle: .main)
+        }
+        static var stripURLTrackingParametersOnPaste: LocalizedStringResource {
+            LocalizedStringResource("Strip URL tracking parameters on paste", defaultValue: "Strip URL tracking parameters on paste", table: "Settings", bundle: .main)
+        }
+        static var backup: LocalizedStringResource {
+            LocalizedStringResource("Backup:", defaultValue: "Backup:", table: "Settings", bundle: .main)
+        }
+        static var exportBackup: LocalizedStringResource {
+            LocalizedStringResource("Export Backup…", defaultValue: "Export Backup…", table: "Settings", bundle: .main)
+        }
+        static var importBackup: LocalizedStringResource {
+            LocalizedStringResource("Import Backup…", defaultValue: "Import Backup…", table: "Settings", bundle: .main)
+        }
+        static var backupDescription: LocalizedStringResource {
+            LocalizedStringResource("Export or import settings, shortcuts, and snippets as JSON.", defaultValue: "Export or import settings, shortcuts, and snippets as JSON.", table: "Settings", bundle: .main)
+        }
+        static var importBackupQuestion: LocalizedStringResource {
+            LocalizedStringResource("Import Snippets Backup?", defaultValue: "Import Snippets Backup?", table: "Settings", bundle: .main)
+        }
+        static var importBackupQuestionDescription: LocalizedStringResource {
+            LocalizedStringResource("Choose whether to replace existing snippet folders or merge imported folders with your current snippets.", defaultValue: "Choose whether to replace existing snippet folders or merge imported folders with your current snippets.", table: "Settings", bundle: .main)
+        }
+        static var replaceSnippets: LocalizedStringResource {
+            LocalizedStringResource("Replace Snippets", defaultValue: "Replace Snippets", table: "Settings", bundle: .main)
+        }
+        static var mergeSnippets: LocalizedStringResource {
+            LocalizedStringResource("Keep & Merge", defaultValue: "Keep & Merge", table: "Settings", bundle: .main)
+        }
+        static var backupRestored: LocalizedStringResource {
+            LocalizedStringResource("Backup Restored", defaultValue: "Backup Restored", table: "Settings", bundle: .main)
+        }
+        static var backupRestoredDescription: LocalizedStringResource {
+            LocalizedStringResource("Your settings, shortcuts, and snippets have been updated.", defaultValue: "Your settings, shortcuts, and snippets have been updated.", table: "Settings", bundle: .main)
         }
     }
 }

@@ -26,7 +26,7 @@ final class HotKeyServiceTests {
         #expect(mainKeyCombo?.QWERTYKeyCode == 9)
         #expect(mainKeyCombo?.modifiers == 768)
         #expect(mainKeyCombo?.doubledModifiers == false)
-        #expect(mainKeyCombo?.keyEquivalent.uppercased() == "V")
+        #expect(mainKeyCombo?.key == .v)
 
         #expect(historyKeyCombo?.QWERTYKeyCode == 0)
         #expect(historyKeyCombo?.modifiers == cmdKey)
@@ -36,7 +36,7 @@ final class HotKeyServiceTests {
         #expect(snippetKeyCombo?.QWERTYKeyCode == 0)
         #expect(snippetKeyCombo?.modifiers == shiftKey)
         #expect(snippetKeyCombo?.doubledModifiers == false)
-        #expect(snippetKeyCombo?.keyEquivalent.uppercased() == "A")
+        #expect(snippetKeyCombo?.key == .a)
 
         service.change(with: .main, keyCombo: nil)
         #expect(mainKeyCombo == nil)
@@ -53,7 +53,7 @@ final class HotKeyServiceTests {
         #expect(clearHistoryKeyCombo?.QWERTYKeyCode == 0)
         #expect(clearHistoryKeyCombo?.modifiers == cmdKey)
         #expect(clearHistoryKeyCombo?.doubledModifiers == false)
-        #expect(clearHistoryKeyCombo?.keyEquivalent.uppercased() == "A")
+        #expect(clearHistoryKeyCombo?.key == .a)
 
         service.changeClearHistoryKeyCombo(nil)
         #expect(clearHistoryKeyCombo == nil)
@@ -70,7 +70,7 @@ final class HotKeyServiceTests {
         #expect(editSnippetsKeyCombo?.QWERTYKeyCode == 14)
         #expect(editSnippetsKeyCombo?.modifiers == cmdKey)
         #expect(editSnippetsKeyCombo?.doubledModifiers == false)
-        #expect(editSnippetsKeyCombo?.keyEquivalent.uppercased() == "E")
+        #expect(editSnippetsKeyCombo?.key == .e)
 
         service.changeEditSnippetsKeyCombo(nil)
         #expect(editSnippetsKeyCombo == nil)

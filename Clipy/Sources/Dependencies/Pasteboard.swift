@@ -7,6 +7,7 @@ protocol PasteboardProtocol: Sendable {
     var pasteboardItems: [NSPasteboardItem]? { get }
 
     func data(forType dataType: NSPasteboard.PasteboardType) -> Data?
+    func string(forType dataType: NSPasteboard.PasteboardType) -> String?
     @discardableResult func clearContents() -> Int
     @discardableResult func declareTypes(_ newTypes: [NSPasteboard.PasteboardType], owner newOwner: Any?) -> Int
     @discardableResult func setData(_ data: Data?, forType dataType: NSPasteboard.PasteboardType) -> Bool

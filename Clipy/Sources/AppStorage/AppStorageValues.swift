@@ -118,6 +118,22 @@ extension SharedKey where Self == AppStorageKey<Bool>.Default {
         Self[.appStorage(AppStorageKeys.pasteAndDeleteHistory.rawValue), default: false]
     }
 
+    static var pinsHistoryWithModifier: Self {
+        Self[.appStorage(AppStorageKeys.pinHistory.rawValue), default: true]
+    }
+
+    static var alwaysPasteAsPlainText: Self {
+        Self[.appStorage(AppStorageKeys.alwaysPasteAsPlainText.rawValue), default: false]
+    }
+
+    static var trimsWhitespaceOnPaste: Self {
+        Self[.appStorage(AppStorageKeys.trimsWhitespaceOnPaste.rawValue), default: false]
+    }
+
+    static var stripsTrackingParametersFromURLs: Self {
+        Self[.appStorage(AppStorageKeys.stripsTrackingParametersFromURLs.rawValue), default: false]
+    }
+
     static var observesScreenshots: Self {
         Self[.appStorage(AppStorageKeys.observerScreenshot.rawValue), default: false]
     }
@@ -170,6 +186,10 @@ extension SharedKey where Self == AppStorageKey<Int>.Default {
 
     static var pasteAndDeleteHistoryModifier: Self {
         Self[.appStorage(AppStorageKeys.pasteAndDeleteHistoryModifier.rawValue), default: 0]
+    }
+
+    static var historyPinModifier: Self {
+        Self[.appStorage(AppStorageKeys.pinHistoryModifier.rawValue), default: 3]
     }
 }
 

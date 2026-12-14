@@ -179,10 +179,11 @@ extension MenuManager {
 // MARK: - Clips
 private extension MenuManager {
     func fetchHistoryDetails() -> [PasteboardHistoryDetail] {
-        pasteboardHistoryRepository.fetchHistoryDetails(
+        let pinnedCount = pasteboardHistoryRepository.fetchPinnedCount()
+        return pasteboardHistoryRepository.fetchHistoryDetails(
             sortsByCreatedAt: !reordersClipsAfterPasting,
             includesThumbnailAsset: showsImagesInMenu || showsColorPreviewInMenu,
-            limit: maximumHistoryCount
+            limit: max(maximumHistoryCount, 0) + pinnedCount
         )
     }
 }

@@ -33,7 +33,8 @@ struct SQLiteDataMigratorTests {
                     "Add OCR text to history search",
                     "Normalize search text",
                     "Add history content hashes and stabilize asset IDs",
-                    "Drop deviceID from pasteboardHistories"
+                    "Drop deviceID from pasteboardHistories",
+                    "Add isPinned to pasteboardHistories"
                 ]
             )
         }

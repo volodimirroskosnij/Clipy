@@ -59,7 +59,8 @@ struct DatabaseMigration {
                         ocrText: nil,
                         pasteboardTypes: content.types,
                         createdAt: clip.updateTime,
-                        updateAt: clip.updateTime
+                        updateAt: clip.updateTime,
+                        isPinned: false
                     )
                 }
                 if assetsByHistoryID[id] == nil {

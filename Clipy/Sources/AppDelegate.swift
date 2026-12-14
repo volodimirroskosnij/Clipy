@@ -78,6 +78,19 @@ class AppDelegate: NSObject {
         clipService.clearAllHistory()
     }
 
+    @MainActor @objc func unpinAllHistory() {
+        clipService.unpinAllHistory()
+    }
+
+    @MainActor @objc func transformAndPasteLatest(_ sender: NSMenuItem) {
+        guard let rawValue = sender.representedObject as? String,
+              let transform = PasteTextTransform(rawValue: rawValue) else {
+            NSSound.beep()
+            return
+        }
+        pasteService.transformAndPasteLatest(transform)
+    }
+
     @MainActor @objc func selectClipMenuItem(_ sender: NSMenuItem) {
         guard let id = sender.representedObject as? PasteboardHistory.ID else {
             NSSound.beep()

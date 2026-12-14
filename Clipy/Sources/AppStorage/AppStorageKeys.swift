@@ -50,6 +50,11 @@ enum AppStorageKeys: String {
     case deleteHistoryModifier = "kCPYBetaDeleteHistoryModifier"
     case pasteAndDeleteHistory = "kCPYBetaPasteAndDeleteHistory"
     case pasteAndDeleteHistoryModifier = "kCPYBetapasteAndDeleteHistoryModifier"
+    case pinHistory
+    case pinHistoryModifier
+    case alwaysPasteAsPlainText
+    case trimsWhitespaceOnPaste
+    case stripsTrackingParametersFromURLs
     case observerScreenshot = "kCPYBetaObserveScreenshot"
     case pasteboardTypeSettings
     case excludedApplications
