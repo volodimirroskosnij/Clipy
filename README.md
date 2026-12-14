@@ -39,7 +39,7 @@
 ### Збірка з вихідного коду
 
 - **Середовище:** Xcode 16.4+ / macOS SDK 15.5+
-- **Підпис:** налаштований Ad-Hoc підпис у `Configurations/CodeSigning.xcconfig` (`CodeSigning-AdHoc.xcconfig`).
+- **Підпис:** налаштований Ad-Hoc підпис у `Configurations/Clipy.xcconfig`.
 - **Дані:** історія та налаштування зберігаються лише локально на вашому Mac.
 
 ```bash
