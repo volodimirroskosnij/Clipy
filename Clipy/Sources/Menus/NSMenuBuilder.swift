@@ -142,6 +142,18 @@ extension NSMenuBuilder {
         symbolImages[name] = image
         return image
     }
+
+    func hasTransformableClipboardText() -> Bool {
+        NSPasteboard.general.string(forType: .string)?.isEmpty == false ||
+            NSPasteboard.general.string(forType: .URL)?.isEmpty == false
+    }
+
+    func refreshTransformMenuItemEnabled(in menu: NSMenu, hasTextHistory: Bool) {
+        guard let transformItem = menu.items.first(where: {
+            $0.submenu?.items.first?.action == #selector(AppDelegate.transformAndPasteLatest(_:))
+        }) else { return }
+        transformItem.isEnabled = hasTextHistory || hasTransformableClipboardText()
+    }
 }
 
 private extension NSMenuBuilder {
@@ -217,7 +229,7 @@ private extension NSMenuBuilder {
         parentItem.submenu = submenu
         parentItem.image = symbolImage("wand.and.stars", font: menu.font)
         parentItem.preferVisibleImage()
-        parentItem.isEnabled = hasTextHistory || NSPasteboard.general.string(forType: .string)?.isEmpty == false
+        parentItem.isEnabled = hasTextHistory || hasTransformableClipboardText()
         menu.addItem(parentItem)
     }
 

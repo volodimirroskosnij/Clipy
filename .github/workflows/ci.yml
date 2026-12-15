@@ -1,14 +1,20 @@
 name: CI
 
 on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: Runner label (macos-15-intel or self-hosted)
+        required: false
+        default: macos-15-intel
+        type: choice
+        options:
+          - macos-15-intel
+          - self-hosted
 
 jobs:
   build-and-test:
-    runs-on: macos-15
+    runs-on: ${{ inputs.runner || 'macos-15-intel' }}
 
     steps:
       - name: Checkout repository

@@ -49,6 +49,8 @@ class AppDelegate: NSObject {
     private var isLaunchAtLogin
     @Shared(.suppressesLoginItemAlert)
     private var suppressesLoginItemAlert
+    @Shared(.hasPromptedForAccessibility)
+    private var hasPromptedForAccessibility
     @Shared(.pastesAutomatically)
     private var pastesAutomatically
     @Shared(.observesScreenshots)
@@ -155,7 +157,12 @@ extension AppDelegate: NSApplicationDelegate {
 
         // Check Accessibility Permission
         if pastesAutomatically {
-            Accessibility.isAccessibilityEnabled(isPrompt: true)
+            if Accessibility.isAccessibilityEnabled(isPrompt: false) {
+                $hasPromptedForAccessibility.withLock { $0 = false }
+            } else if !hasPromptedForAccessibility {
+                Accessibility.isAccessibilityEnabled(isPrompt: true)
+                $hasPromptedForAccessibility.withLock { $0 = true }
+            }
         }
 
         // Show Login Item
@@ -189,8 +196,16 @@ private extension AppDelegate {
         $pastesAutomatically.changes()
             .filter { $0 }
             .receive(on: mainQueue)
-            .sink { _ in
-                Accessibility.isAccessibilityEnabled(isPrompt: true)
+            .sink { [$hasPromptedForAccessibility] _ in
+                MainActor.assumeIsolated {
+                    Accessibility.resetAuthenticationAlertSuppression()
+                }
+                if Accessibility.isAccessibilityEnabled(isPrompt: false) {
+                    $hasPromptedForAccessibility.withLock { $0 = false }
+                } else {
+                    Accessibility.isAccessibilityEnabled(isPrompt: true)
+                    $hasPromptedForAccessibility.withLock { $0 = true }
+                }
             }
             .store(in: &cancellables)
         // Login Item

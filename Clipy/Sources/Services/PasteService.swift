@@ -150,11 +150,10 @@ extension PasteService {
         if let currentString = pasteboard.string(forType: .string), !currentString.isEmpty {
             return currentString
         }
-        let details = pasteboardHistoryRepository.fetchHistoryDetails(
-            sortsByCreatedAt: false,
-            includesThumbnailAsset: false,
-            limit: 20
-        )
+        if let currentURL = pasteboard.string(forType: .URL), !currentURL.isEmpty {
+            return currentURL
+        }
+        let details = pasteboardHistoryRepository.fetchRecentHistoryDetails(limit: 20)
         for detail in details {
             if let text = pasteboardHistoryRepository.fetchContent(id: detail.history.id)?.stringValue,
                !text.isEmpty {
@@ -177,7 +176,7 @@ extension PasteService {
     }
 
     private func write(_ string: String, to pasteboard: any PasteboardProtocol) {
-        pasteboard.declareTypes([.string], owner: nil)
+        pasteboard.clearContents()
         pasteboard.setString(string, forType: .string)
     }
 }

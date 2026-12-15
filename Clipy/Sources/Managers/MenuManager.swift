@@ -36,6 +36,7 @@ final class MenuManager: NSObject {
     private var mainQueue
     private var cancellables: Set<AnyCancellable> = []
     private var snippetFolderDetails = [SnippetFolderDetail]()
+    @MainActor private var hasTextHistory = false
 
     @Shared(.reordersClipsAfterPasting)
     private var reordersClipsAfterPasting
@@ -86,6 +87,9 @@ extension MenuManager {
     @MainActor
     private func popUpMenu(_ menu: NSMenu?, scope: MenuSearchScope) {
         guard let menu else { return }
+        if scope == .menu(.main) {
+            nativeBuilder.refreshTransformMenuItemEnabled(in: menu, hasTextHistory: hasTextHistory)
+        }
         guard showsSearchBar else {
             popUp(menu)
             return
@@ -163,16 +167,26 @@ extension MenuManager {
     @MainActor
     func updateMenus() {
         let histories = fetchHistoryDetails()
+        hasTextHistory = histories.contains { !$0.history.title.isEmpty }
         let main = nativeBuilder.makeMainMenu(
             histories: histories,
             folders: snippetFolderDetails
         )
+        main.delegate = self
         preparedMenus = [
             .main: main,
             .history: nativeBuilder.makeHistoryMenu(details: histories),
             .snippet: nativeBuilder.makeSnippetMenu(details: snippetFolderDetails)
         ]
         statusBarItem.menu = main
+    }
+}
+
+// MARK: - NSMenuDelegate
+extension MenuManager: NSMenuDelegate {
+    @MainActor
+    func menuWillOpen(_ menu: NSMenu) {
+        nativeBuilder.refreshTransformMenuItemEnabled(in: menu, hasTextHistory: hasTextHistory)
     }
 }
 

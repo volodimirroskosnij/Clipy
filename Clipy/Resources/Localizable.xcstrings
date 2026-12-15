@@ -13,7 +13,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "To perform this action, allow Clipy in System Settings > Privacy & Security > Accessibility.\n\nIf this message still appears, remove Clipy from the list and add it again."
+            "value": "To paste automatically, allow Clipy in System Settings > Privacy & Security > Accessibility (the item is already copied to your clipboard).\n\nIf Clipy already appears enabled after an update, select it, click “−” to remove it, and add it again with “+” — toggling the switch alone does not refresh macOS permissions."
           }
         },
         "fa": {
@@ -43,7 +43,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Для виконання цієї дії відкрийте «Системні параметри» > «Приватність і безпека» > «Доступність» і надайте Clipy дозвіл.\n\nЯкщо це повідомлення з’являється знову, видаліть Clipy зі списку та додайте його повторно."
+            "value": "Для автовставки відкрийте «Системні параметри» > «Приватність і безпека» > «Доступність» і надайте Clipy дозвіл (текст уже скопійовано в буфер).\n\nЯкщо Clipy уже ввімкнений у списку після оновлення, видаліть його кнопкою «−» і додайте знову кнопкою «+» — звичайне перемикання не оновлює дозвіл macOS."
           }
         },
         "zh-Hans": {
@@ -350,6 +350,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "删除"
+          }
+        }
+      }
+    },
+    "Don't ask again in this session": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Don't ask again in this session"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Більше не питати в цій сесії"
           }
         }
       }

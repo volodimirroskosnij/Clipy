@@ -4,7 +4,7 @@ import SwiftUI
 
 extension LocalizedStringResource {
     static var allowClipyInSystemSettingsPrivacySecurityAccessibility: LocalizedStringResource {
-        LocalizedStringResource("Allow Clipy in System Settings > Privacy & Security > Accessibility.", defaultValue: "To perform this action, allow Clipy in System Settings > Privacy & Security > Accessibility.\n\nIf this message still appears, remove Clipy from the list and add it again.", bundle: .main)
+        LocalizedStringResource("Allow Clipy in System Settings > Privacy & Security > Accessibility.", defaultValue: "To paste automatically, allow Clipy in System Settings > Privacy & Security > Accessibility (the item is already copied to your clipboard).\n\nIf Clipy already appears enabled after an update, select it, click “−” to remove it, and add it again with “+” — toggling the switch alone does not refresh macOS permissions.", bundle: .main)
     }
     static var areYouSureWantToDeleteThisItem: LocalizedStringResource {
         LocalizedStringResource("Are you sure want to delete this item?", defaultValue: "Are you sure want to delete this item?", bundle: .main)
@@ -23,6 +23,9 @@ extension LocalizedStringResource {
     }
     static var deleteItem: LocalizedStringResource {
         LocalizedStringResource("Delete Item", defaultValue: "Delete Item", bundle: .main)
+    }
+    static var dontAskAgainThisSession: LocalizedStringResource {
+        LocalizedStringResource("Don't ask again in this session", defaultValue: "Don't ask again in this session", bundle: .main)
     }
     static var dontLaunch: LocalizedStringResource {
         LocalizedStringResource("Don't Launch", defaultValue: "Don't Launch", bundle: .main)
@@ -437,6 +440,12 @@ extension LocalizedStringResource {
         }
         static var backupRestoredDescription: LocalizedStringResource {
             LocalizedStringResource("Your settings, shortcuts, and snippets have been updated.", defaultValue: "Your settings, shortcuts, and snippets have been updated.", table: "Settings", bundle: .main)
+        }
+        static var accessibilityPermissionRequiredDescription: LocalizedStringResource {
+            LocalizedStringResource("Accessibility permission is inactive for this build. If Clipy is already toggled on, remove it with “−” and add it again with “+”.", defaultValue: "Accessibility permission is inactive for this build. If Clipy is already toggled on, remove it with “−” and add it again with “+”.", table: "Settings", bundle: .main)
+        }
+        static var openAccessibilitySettings: LocalizedStringResource {
+            LocalizedStringResource("Open Accessibility Settings", defaultValue: "Open Accessibility Settings", table: "Settings", bundle: .main)
         }
     }
 }

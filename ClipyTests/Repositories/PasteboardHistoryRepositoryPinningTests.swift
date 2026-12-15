@@ -8,6 +8,7 @@
 import AppKit
 import Dependencies
 import DependenciesTestSupport
+import Sharing
 import Testing
 @testable import Clipy
 
@@ -72,6 +73,43 @@ struct PasteboardHistoryRepositoryPinningTests {
             limit: 10
         )
         #expect(empty.isEmpty)
+    }
+
+    @Test
+    func recentHistoryExcludesPinPriorityAndTransformLatestUsesRecentText() throws {
+        let testPasteboard = NSPasteboard.withUniqueName()
+        defer { testPasteboard.releaseGlobally() }
+
+        let pinnedContent = try #require(makeTextContent("Pinned old"))
+        let newerContent = try #require(makeTextContent("Latest note"))
+        let pinnedID = PasteboardHistory.ID(rawValue: pinnedContent.hash)
+        let newerID = PasteboardHistory.ID(rawValue: newerContent.hash)
+
+        repository.save(id: pinnedID, content: pinnedContent, updateAt: 10)
+        repository.save(id: newerID, content: newerContent, updateAt: 20)
+        repository.togglePinned(id: pinnedID)
+
+        let recentIDs = repository.fetchRecentHistoryDetails(limit: 10).map(\.history.id)
+        #expect(recentIDs == [newerID, pinnedID])
+
+        testPasteboard.clearContents()
+        testPasteboard.setData(Data([0x49, 0x49, 0x2A, 0x00]), forType: .tiff)
+
+        @Shared(.pastesAutomatically) var pastesAutomatically
+        let originalPastesAutomatically = pastesAutomatically
+        $pastesAutomatically.withLock { $0 = false }
+        defer { $pastesAutomatically.withLock { $0 = originalPastesAutomatically } }
+
+        withDependencies {
+            $0.pasteboard = testPasteboard
+            $0.pasteboardHistoryRepository = repository
+        } operation: {
+            let service = PasteService()
+            service.transformAndPasteLatest(.uppercase)
+        }
+
+        #expect(testPasteboard.string(forType: .string) == "LATEST NOTE")
+        #expect(testPasteboard.data(forType: .tiff) == nil)
     }
 
     private func makeTextContent(_ string: String) -> PasteboardContent? {

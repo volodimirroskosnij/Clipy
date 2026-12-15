@@ -1,6 +1,40 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "Accessibility permission is inactive for this build. If Clipy is already toggled on, remove it with “−” and add it again with “+”.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accessibility permission is inactive for this build. If Clipy is already toggled on, remove it with “−” and add it again with “+”."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дозвіл доступності неактивний для цієї збірки. Якщо Clipy уже ввімкнений у списку, видаліть його кнопкою «−» і додайте знову через «+»."
+          }
+        }
+      }
+    },
+    "Open Accessibility Settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Accessibility Settings"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відкрити параметри доступності"
+          }
+        }
+      }
+    },
     "Add Apps…": {
       "extractionState": "manual",
       "localizations": {

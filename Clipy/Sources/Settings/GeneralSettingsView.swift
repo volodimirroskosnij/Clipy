@@ -31,6 +31,8 @@ struct GeneralSettingsView: View {
     private var historyClearInterval
     @Shared(.statusItemDisplayMode)
     private var statusItemDisplayMode
+    @State
+    private var isAccessibilityEnabled = Accessibility.isAccessibilityEnabled(isPrompt: false)
 
     var body: some View {
         SettingsGrid {
@@ -43,6 +45,21 @@ struct GeneralSettingsView: View {
                     .Settings.pasteAutomaticallyAfterSelection,
                     isOn: Binding($pastesAutomatically)
                 )
+                if pastesAutomatically && !isAccessibilityEnabled {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(.Settings.accessibilityPermissionRequiredDescription)
+                            .settingDescription()
+                        Button {
+                            if !Accessibility.openAccessibilitySettingWindow() {
+                                Accessibility.isAccessibilityEnabled(isPrompt: true)
+                            }
+                        } label: {
+                            Text(.Settings.openAccessibilitySettings)
+                        }
+                        .controlSize(.small)
+                    }
+                    .padding(.leading, 20)
+                }
                 Toggle(
                     .Settings.alwaysPasteAsPlainText,
                     isOn: Binding($alwaysPasteAsPlainText)
@@ -138,6 +155,20 @@ struct GeneralSettingsView: View {
                     .settingDescription()
             }
         }
+        .onAppear {
+            refreshAccessibilityStatus()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            refreshAccessibilityStatus()
+        }
+        .onChange(of: pastesAutomatically) { _, _ in
+            refreshAccessibilityStatus()
+        }
+    }
+
+    @MainActor
+    private func refreshAccessibilityStatus() {
+        isAccessibilityEnabled = Accessibility.isAccessibilityEnabled(isPrompt: false)
     }
 
     @MainActor

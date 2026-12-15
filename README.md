@@ -20,7 +20,7 @@
 - **Фільтри приватності та виключення** — дозволяє ігнорувати чутливий вміст (менеджери паролів), Universal Clipboard та обрані програми, а також налаштовувати автоочищення історії при виході або за розкладом.
 - **Гнучка вставка, модифікатори та трансформації тексту** — автовставка в активне вікно (через Accessibility), режим «завжди вставляти без форматування», автообрізання пробілів та очищення трекінгових параметрів URL (`utm_*`, `fbclid`, `gclid` тощо), підменю **Трансформувати й вставити** (`UPPERCASE`, `lowercase`, `Title Case`, в один рядок, чистий URL) і дії модифікаторами (`⌘`, `⇧`, `⌃`, `⌥`).
 - **Резервні копії (JSON)** — повний експорт та імпорт налаштувань, гарячих клавіш і сніпетів одним `.json` файлом (із вибором заміни або злиття сніпетів).
-- **Додаткові опції та CI/CD** — опціональний автозахват скріншотів, автозапуск із macOS, окрема конфігурація `Testing` для `ClipyTests` на Xcode 16.4+ та GitHub Actions workflows (`.github/workflows/ci.yml`, `release.yml`).
+- **Додаткові опції та локальна збірка** — опціональний автозахват скріншотів, автозапуск із macOS, окрема конфігурація `Testing` для `ClipyTests` на Xcode 16.4+ та ручний CI workflow (`.github/workflows/ci.yml`). Релізи збираються локально.
 
 ---
 
@@ -37,17 +37,33 @@
 
 ---
 
-### Збірка з вихідного коду
+### Збірка з вихідного коду та локальний реліз
 
 - **Середовище:** Xcode 16.4+ / macOS SDK 15.5+
 - **Підпис:** налаштований Ad-Hoc підпис у `Configurations/Clipy.xcconfig`.
 - **Дані:** історія та налаштування зберігаються лише локально на вашому Mac.
 
 ```bash
+# Universal Release (x86_64 + arm64)
 xcodebuild build \
   -project Clipy.xcodeproj \
   -scheme Clipy \
-  -configuration Release
+  -configuration Release \
+  -derivedDataPath .build/DerivedData
+
+# Швидка локальна збірка під поточну архітектуру Mac
+xcodebuild build \
+  -project Clipy.xcodeproj \
+  -scheme Clipy \
+  -configuration Release \
+  -derivedDataPath .build/DerivedData \
+  ONLY_ACTIVE_ARCH=YES
+
+# Пакування ZIP і SHA-256 для релізу
+ditto -c -k --sequesterRsrc --keepParent \
+  .build/DerivedData/Build/Products/Release/Clipy.app \
+  .build/Clipy-1.4.1.zip
+shasum -a 256 .build/Clipy-1.4.1.zip
 
 # Запуск юніт-тестів ClipyTests (Xcode 16.4+)
 xcodebuild test \
@@ -56,6 +72,9 @@ xcodebuild test \
   -testPlan Clipy \
   -only-testing:ClipyTests \
   -destination 'platform=macOS' \
+  -derivedDataPath .build/DerivedData \
   ONLY_ACTIVE_ARCH=YES \
   ENABLE_TESTABILITY=YES
 ```
+
+> При заміні ad-hoc збірки `Clipy.app` у `/Applications` видаліть старий запис Clipy у **Системні параметри → Приватність і безпека → Доступність** (`−`) і додайте оновлений додаток (`+`), або виконайте `tccutil reset Accessibility com.clipy-app.Clipy`.

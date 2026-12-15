@@ -22,6 +22,10 @@ extension SharedKey where Self == AppStorageKey<Bool>.Default {
         Self[.appStorage(AppStorageKeys.suppressAlertForLoginItem.rawValue), default: false]
     }
 
+    static var hasPromptedForAccessibility: Self {
+        Self[.appStorage(AppStorageKeys.hasPromptedForAccessibility.rawValue), default: false]
+    }
+
     static var pastesAutomatically: Self {
         Self[.appStorage(AppStorageKeys.inputPasteCommand.rawValue), default: true]
     }

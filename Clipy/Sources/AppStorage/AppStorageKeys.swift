@@ -34,6 +34,7 @@ enum AppStorageKeys: String {
     case maxLengthOfToolTip = "maxLengthOfToolTipKey"
     case loginItem
     case suppressAlertForLoginItem
+    case hasPromptedForAccessibility
     case showStatusItem = "kCPYPrefShowStatusItemKey"
     case thumbnailWidth
     case thumbnailHeight

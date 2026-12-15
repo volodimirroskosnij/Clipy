@@ -96,6 +96,10 @@ private extension AlternativeMenuBuilder {
         case #selector(AppDelegate.selectSnippetMenuItem(_:)):
             guard let id = item.representedObject as? Snippet.ID else { return }
             pasteService.paste(id: id)
+        case #selector(AppDelegate.transformAndPasteLatest(_:)):
+            guard let rawValue = item.representedObject as? String,
+                  let transform = PasteTextTransform(rawValue: rawValue) else { return }
+            pasteService.transformAndPasteLatest(transform)
         case .some(let action):
             NSApp.sendAction(action, to: item.target, from: item)
         case .none:

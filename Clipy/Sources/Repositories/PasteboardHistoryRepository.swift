@@ -21,6 +21,7 @@ protocol PasteboardHistoryRepositoryProtocol {
         includesThumbnailAsset: Bool,
         limit: Int,
     ) -> [PasteboardHistoryDetail]
+    func fetchRecentHistoryDetails(limit: Int) -> [PasteboardHistoryDetail]
     func searchHistoryDetails(
         query: String,
         sortsByCreatedAt: Bool,
@@ -90,6 +91,19 @@ final class PasteboardHistoryRepository: PasteboardHistoryRepositoryProtocol {
                     .leftJoin(PasteboardHistoryThumbnailAsset.all) { $0.id.eq($1.pasteboardHistoryID) }
                     .select { PasteboardHistoryDetail.Columns(history: $0, thumbnailAsset: $1) }
                     .fetchAll(database)
+            }
+        } ?? []
+    }
+
+    func fetchRecentHistoryDetails(limit: Int) -> [PasteboardHistoryDetail] {
+        withErrorReporting {
+            try database.read { database in
+                try PasteboardHistory
+                    .all
+                    .order { $0.updateAt.desc() }
+                    .limit(limit)
+                    .fetchAll(database)
+                    .map { PasteboardHistoryDetail(history: $0, thumbnailAsset: nil) }
             }
         } ?? []
     }
